@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>兒歌魔法師：數位暖心唱遊派對 | 彰化社區大學 18週特色課程</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        warmOrange: {
+                            50: '#FFF7ED',
+                            100: '#FFEDD5',
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                        },
+                        healingTeal: {
+                            50: '#F0FDFA',
+                            100: '#CCFBF1',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                            800: '#115E59',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 基礎與樂齡放大字體模式切換樣式 */
+        html {
+            font-size: 16px;
+            transition: font-size 0.25s ease-in-out;
+        }
+        html.large-font {
+            font-size: 19.5px;
+        }
+
+        /* 柔和背景波浪與裝飾 */
+        .hero-pattern {
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#FDBA74 1px, transparent 1px), radial-gradient(#5EEAD4 1px, #FFFDF7 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* 列印樣式優化 */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .shadow-lg, .shadow-md, .shadow-sm {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 antialiased selection:bg-warmOrange-100 selection:text-warmOrange-700">
+
+    <!-- 頂部導覽列與字體切換輔助工具 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- 校名與課程標誌 -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-warmOrange-500 to-amber-500 text-white flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-music text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold tracking-wider text-healingTeal-700 block">彰化社區大學 18週特色課程</span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base">兒歌魔法師</span>
+                </div>
+            </div>
+
+            <!-- 導覽連結與字體放大按鈕 -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#core-info" class="hover:text-warmOrange-600 transition-colors">課程亮點</a>
+                    <a href="#teaching-design" class="hover:text-warmOrange-600 transition-colors">教學設計</a>
+                    <a href="#syllabus" class="hover:text-warmOrange-600 transition-colors">18週課表</a>
+                </nav>
+
+                <!-- 樂齡友善字體切換按鈕 -->
+                <button id="fontToggleBtn" onclick="toggleFontSize()" aria-label="切換字體大小" class="flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-bold border-2 border-healingTeal-500 text-healingTeal-700 bg-healingTeal-50 hover:bg-healingTeal-600 hover:text-white transition-all shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-text-height"></i>
+                    <span id="fontToggleText">放大字體（樂齡友善）</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. 頂部英雄區塊 (Hero Section) -->
+    <section class="relative overflow-hidden hero-pattern pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-orange-100">
+        <!-- 裝飾圓形光暈 -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-warmOrange-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -right-24 w-80 h-80 bg-healingTeal-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <!-- 標籤徽章 -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-warmOrange-200 shadow-sm text-warmOrange-700 font-bold text-sm sm:text-base mb-6">
+                <span class="flex h-2.5 w-2.5 rounded-full bg-warmOrange-500 animate-ping"></span>
+                <span>彰化社區大學 18週特色課程・20至80歲全齡共學</span>
+            </div>
+
+            <!-- 主標題 -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight mb-6">
+                兒歌魔法師：<br class="sm:hidden">
+                <span class="bg-gradient-to-r from-warmOrange-600 via-amber-500 to-healingTeal-600 bg-clip-text text-transparent">
+                    數位暖心唱遊派對
+                </span>
+            </h1>
+
+            <!-- 核心亮點標語 -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+                <span class="px-4 py-2 rounded-2xl bg-warmOrange-100/80 text-warmOrange-800 font-bold text-sm sm:text-base border border-warmOrange-200">
+                    <i class="fa-solid fa-heart mr-1.5 text-warmOrange-600"></i>社會情緒學習 (SEL)
+                </span>
+                <span class="px-4 py-2 rounded-2xl bg-healingTeal-100/80 text-healingTeal-800 font-bold text-sm sm:text-base border border-healingTeal-200">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-healingTeal-600"></i>AI數位素養
+                </span>
+                <span class="px-4 py-2 rounded-2xl bg-amber-100/80 text-amber-900 font-bold text-sm sm:text-base border border-amber-200">
+                    <i class="fa-solid fa-people-roof mr-1.5 text-amber-600"></i>跨世代共融
+                </span>
+            </div>
+
+            <!-- 課程理念引言 -->
+            <p class="max-w-3xl mx-auto text-lg sm:text-xl text-slate-700 leading-relaxed font-medium bg-white/85 backdrop-blur-sm p-6 sm:p-8 rounded-3xl shadow-md border border-orange-100 mb-10">
+                「打破兒歌僅限幼兒的刻板印象！結合情緒覺察與AI數位創作，帶領20至80歲學員在歡唱中療癒自我、跨越世代鴻溝，打造專屬家庭與社區的暖心數位兒歌作品。」
+            </p>
+
+            <!-- 行動呼籲按鈕 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 no-print">
+                <a href="#core-info" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-warmOrange-500 to-warmOrange-600 hover:from-warmOrange-600 hover:to-warmOrange-700 text-white font-bold text-lg shadow-lg shadow-warmOrange-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <span>立即了解課程</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#syllabus" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-healingTeal-50 text-healingTeal-700 border-2 border-healingTeal-600 font-bold text-lg shadow-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>瀏覽18週完整課表</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 課程核心資訊卡片區 -->
+    <section id="core-info" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12">
+            <span class="text-healingTeal-600 font-bold tracking-wider uppercase text-sm">COURSE OVERVIEW</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">為什麼你一定要來這場唱遊派對？</h2>
+            <p class="text-slate-600 mt-3 max-w-2xl mx-auto">無須音樂與電腦基礎，只要帶著一顆好奇的心與智慧型手機，就能與跨世代夥伴一起玩轉音樂與科技。</p>
+        </div>
+
+        <!-- 卡片網格 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            
+            <!-- 卡片 1：課程理念 -->
+            <div class="bg-white rounded-3xl p-7 shadow-md border border-orange-100 hover:shadow-xl transition-shadow flex flex-col">
+                <div class="w-14 h-14 rounded-2xl bg-warmOrange-100 text-warmOrange-600 flex items-center justify-center text-2xl mb-5">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <span>課程理念</span>
+                </h3>
+                <p class="text-slate-700 leading-relaxed flex-grow">
+                    打破兒歌僅限幼兒的刻板印象！結合情緒覺察與AI數位創作，帶領20至80歲學員在歡唱中療癒自我、跨越世代鴻溝，打造專屬家庭與社區的暖心數位兒歌作品。
+                </p>
+            </div>
+
+            <!-- 卡片 2：課程目標 -->
+            <div class="bg-white rounded-3xl p-7 shadow-md border border-teal-100 hover:shadow-xl transition-shadow flex flex-col lg:col-span-2">
+                <div class="w-14 h-14 rounded-2xl bg-healingTeal-100 text-healingTeal-700 flex items-center justify-center text-2xl mb-5">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">課程目標</h3>
+                <p class="text-slate-700 leading-relaxed flex-grow">
+                    因應高齡化與數位落差，本課程將兒歌轉化為跨世代溝通橋樑。學員將理解社會情緒學習（SEL）與基礎AI影音工具應用，學會兒歌改編、律動帶領及數位創作技巧；培養正向情緒表達與數位思辨力，進而走入社區與親子共學，深化世代共融與在地連結。
+                </p>
+                <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-bold text-healingTeal-700">
+                    <span class="bg-healingTeal-50 px-3 py-1 rounded-full">#情緒表達</span>
+                    <span class="bg-healingTeal-50 px-3 py-1 rounded-full">#AI影音應用</span>
+                    <span class="bg-healingTeal-50 px-3 py-1 rounded-full">#數位思辨力</span>
+                    <span class="bg-healingTeal-50 px-3 py-1 rounded-full">#世代共融</span>
+                </div>
+            </div>
+
+            <!-- 卡片 3：條件限制（報名資格） -->
+            <div class="bg-white rounded-3xl p-7 shadow-md border border-amber-100 hover:shadow-xl transition-shadow flex flex-col">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-5">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">條件限制與學員資格</h3>
+                <p class="text-slate-700 leading-relaxed flex-grow">
+                    歡迎20至80歲對音樂、親子互動或數位新知有興趣的民眾報名，無須音樂或電腦基礎。本課程為初階入門，僅需自備智慧型手機並具備基本操作（如點擊、打字或語音輸入）能力，即可輕鬆上手，特別適合樂齡族、家長及志工參與。
+                </p>
+            </div>
+
+            <!-- 卡片 4：授課方式 -->
+            <div class="bg-white rounded-3xl p-7 shadow-md border border-orange-100 hover:shadow-xl transition-shadow flex flex-col">
+                <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-5">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">授課方式</h3>
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    團體互動及小組活動、主題探討或簡報介紹、影片欣賞及圖像教學、講師示範與實際操作、個別指導與反覆練習、學員上台表演與展現。
+                </p>
+                <div class="mt-auto grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600">
+                    <div class="flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl">
+                        <i class="fa-solid fa-users text-rose-500"></i> 團體小組互動
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl">
+                        <i class="fa-solid fa-hand-holding-heart text-rose-500"></i> 個別貼心指導
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片 5：發展計畫 -->
+            <div class="bg-white rounded-3xl p-7 shadow-md border border-teal-100 hover:shadow-xl transition-shadow flex flex-col">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-5">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">未來發展計畫</h3>
+                <p class="text-slate-700 leading-relaxed flex-grow">
+                    未來將成立「彰化跨代兒歌志工團」，整合在地文化創作台語數位繪本兒歌，並與社區關懷據點及幼兒園合作巡演，實現終身學習與社會服務的永續循環。
+                </p>
+            </div>
+
+        </div>
+
+        <!-- 特色亮點橫幅：教學設計範例 -->
+        <div id="teaching-design" class="mt-10 bg-gradient-to-r from-healingTeal-700 to-healingTeal-800 rounded-3xl p-7 sm:p-10 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-10 text-9xl pointer-events-none transform translate-x-4 translate-y-4">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="lg:max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 text-teal-50 text-sm font-bold mb-3">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>精彩課程搶先看・教學設計實例</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold mb-3">第12週〈AI魔法畫出我的歌〉教學設計流程</h3>
+                    <p class="text-teal-50 text-base sm:text-lg leading-relaxed">
+                        第12週〈AI魔法畫出我的歌〉：先引導學員覺察兒歌中的快樂記憶（15分），再示範手機AI繪圖與音樂生成工具（30分），分組實作並上台分享作品與心情（75分）。
+                    </p>
+                </div>
+                <!-- 時間軸步驟視覺化 -->
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/20">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-warmOrange-500 text-white font-bold text-xs">15 分鐘</span>
+                        <span class="text-sm font-medium">覺察快樂記憶 (SEL)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-900 font-bold text-xs">30 分鐘</span>
+                        <span class="text-sm font-medium">示範手機AI繪圖與音樂</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-900 font-bold text-xs">75 分鐘</span>
+                        <span class="text-sm font-medium">分組實作與心情分享</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 18週完整課程大綱互動區塊 -->
+    <section id="syllabus" class="py-16 sm:py-20 bg-white border-t border-orange-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="text-warmOrange-600 font-bold tracking-wider uppercase text-sm">18-WEEK CURRICULUM</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">18週完整課程大綱</h2>
+                <p class="text-slate-600 mt-3 max-w-2xl mx-auto">點擊下方主題分類按鈕，快速探索課程如何巧妙融合「情緒覺察」、「數位與AI素養」與「在地律動」！</p>
+            </div>
+
+            <!-- 分類篩選按鈕列 -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8 no-print" role="tablist" aria-label="課程大綱分類篩選">
+                <button onclick="filterSyllabus('all')" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer bg-slate-800 text-white shadow-md">
+                    全部週次 (18週)
+                </button>
+                <button onclick="filterSyllabus('sel')" data-filter="sel" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer bg-warmOrange-50 text-warmOrange-700 border border-warmOrange-200 hover:bg-warmOrange-100">
+                    <i class="fa-solid fa-heart mr-1.5"></i>情緒覺察 SEL
+                </button>
+                <button onclick="filterSyllabus('digital')" data-filter="digital" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer bg-healingTeal-50 text-healingTeal-700 border border-healingTeal-200 hover:bg-healingTeal-100">
+                    <i class="fa-solid fa-robot mr-1.5"></i>數位與AI素養
+                </button>
+                <button onclick="filterSyllabus('local')" data-filter="local" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+                    <i class="fa-solid fa-drum mr-1.5"></i>在地與律動
+                </button>
+                <button onclick="filterSyllabus('showcase')" data-filter="showcase" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
+                    <i class="fa-solid fa-star mr-1.5"></i>成果展演與公民週
+                </button>
+            </div>
+
+            <!-- 篩選狀態提示 -->
+            <div id="filterStatus" class="text-center text-sm font-medium text-slate-500 mb-6">
+                目前顯示：全部 18 週完整課程（含第9週公民素養週與第18週成果展）
+            </div>
+
+            <!-- 課程大綱表格 / 響應式卡片容器 -->
+            <div class="overflow-hidden rounded-3xl border border-slate-200 shadow-lg bg-white">
+                <!-- 桌面版表頭 -->
+                <div class="hidden md:grid md:grid-cols-12 bg-slate-100/90 border-b border-slate-200 px-6 py-4 font-bold text-slate-700 text-base">
+                    <div class="col-span-2">週次</div>
+                    <div class="col-span-4">課程主題</div>
+                    <div class="col-span-6">課程內容與學習亮點</div>
+                </div>
+
+                <!-- 課程列表區 (由 JS 動態渲染並支援篩選) -->
+                <div id="syllabusList" class="divide-y divide-slate-100">
+                    <!-- JavaScript 將於此處填入第 1 至 18 週資料 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 頁尾 (Footer) 與實用招生工具 -->
+    <footer class="bg-slate-900 text-slate-200 pt-14 pb-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10 border-b border-slate-800 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warmOrange-500/20 text-warmOrange-300 text-xs font-bold mb-3">
+                        <i class="fa-solid fa-school"></i>
+                        <span>彰化社區大學・終身學習首選</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">兒歌魔法師：數位暖心唱遊派對</h3>
+                    <p class="text-slate-400 leading-relaxed max-w-lg">
+                        歡迎20至80歲全齡學員加入！一起用歌聲連結情感，用AI紀錄感動，在彰化社區大學開啟最溫暖的跨世代音樂之旅。
+                    </p>
+                </div>
+
+                <!-- 實用功能按鈕區 -->
+                <div class="flex flex-col sm:flex-row md:justify-end gap-3.5 no-print">
+                    <button onclick="copyFullTranscript()" class="px-6 py-3.5 rounded-2xl bg-healingTeal-600 hover:bg-healingTeal-500 text-white font-bold shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>一鍵複製完整文字稿</span>
+                    </button>
+                    <button onclick="window.print()" class="px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-print"></i>
+                        <span>列印課程表</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-400 gap-4">
+                <p>© 彰化社區大學 課程規劃與招生專頁｜20至80歲全齡共學友善設計</p>
+                <p class="flex items-center gap-2">
+                    <i class="fa-solid fa-universal-access text-healingTeal-400"></i>
+                    <span>支援頂部「放大字體」無障礙閱讀模式</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 自訂通知提示框 (取代 alert) -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-healingTeal-500 flex items-center justify-center text-white shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p id="toastTitle" class="font-bold text-sm">已成功複製完整課程文字稿！</p>
+                <p id="toastDesc" class="text-xs text-slate-300 mt-0.5">您可以直接貼上至 Word、LINE 或報名系統使用。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 隱藏的完整純文字稿容器（供一鍵複製功能精準提取） -->
+    <textarea id="rawTranscript" class="sr-only" aria-hidden="true">【課程名稱】
+兒歌魔法師：數位暖心唱遊派對
+
+【課程理念】
+打破兒歌僅限幼兒的刻板印象！結合情緒覺察與AI數位創作，帶領20至80歲學員在歡唱中療癒自我、跨越世代鴻溝，打造專屬家庭與社區的暖心數位兒歌作品。
+
+【課程目標】
+因應高齡化與數位落差，本課程將兒歌轉化為跨世代溝通橋樑。學員將理解社會情緒學習（SEL）與基礎AI影音工具應用，學會兒歌改編、律動帶領及數位創作技巧；培養正向情緒表達與數位思辨力，進而走入社區與親子共學，深化世代共融與在地連結。
+
+【條件限制】
+歡迎20至80歲對音樂、親子互動或數位新知有興趣的民眾報名，無須音樂或電腦基礎。本課程為初階入門，僅需自備智慧型手機並具備基本操作（如點擊、打字或語音輸入）能力，即可輕鬆上手，特別適合樂齡族、家長及志工參與。
+
+【授課方式】
+團體互動及小組活動、主題探討或簡報介紹、影片欣賞及圖像教學、講師示範與實際操作、個別指導與反覆練習、學員上台表演與展現。
+
+【發展計畫】
+未來將成立「彰化跨代兒歌志工團」，整合在地文化創作台語數位繪本兒歌，並與社區關懷據點及幼兒園合作巡演，實現終身學習與社會服務的永續循環。
+
+【教學設計】
+第12週〈AI魔法畫出我的歌〉：先引導學員覺察兒歌中的快樂記憶（15分），再示範手機AI繪圖與音樂生成工具（30分），分組實作並上台分享作品與心情（75分）。
+
+【課程大綱】
+第1週｜相見歡：兒歌裡的時光機｜透過經典兒歌破冰，分享童年記憶與情緒連結，建立跨世代共學默契，並介紹18週課程亮點與手機基礎設定。
+第2週｜情緒調色盤：唱出喜怒哀樂｜導入社會情緒學習（SEL），運用不同節奏與音調的兒歌辨識內在情緒，練習透過歌唱釋放壓力與表達自我感受。
+第3週｜數位小偵探：兒歌影音大搜查｜培養基礎資訊素養，學習使用手機安全搜尋各國與本土優質兒歌資源，並辨別網路影音版權與適合全齡觀賞的內容。
+第4週｜身體會說話：全齡律動與感官｜結合簡單肢體律動與手指謠，活絡20至80歲學員的筋骨與大腦協調，提升專注力並體驗團體互動的快樂能量。
+第5週｜彰化在地情：台語念謠新趣味｜探索彰化在地文化與傳統台語念謠，透過趣味唸唱認識家鄉故事，在語言交流中拉近青銀世代的距離與認同感。
+第6週｜情緒急救箱：安撫心靈的搖籃曲｜學習運用溫柔旋律與呼吸調節，將搖籃曲轉化為日常情緒穩定工具，練習自我關懷並給予身旁親友溫暖陪伴。
+第7週｜歌詞變變變：我的生活心情故事｜結合生活經驗與情緒覺察，分組進行經典兒歌歌詞改編，將日常酸甜苦辣化為幽默風趣、朗朗上口的專屬創作。
+第8週｜數位留聲機：手機錄音與音效魔法｜實作手機錄音App與免費音效庫，錄製專屬改編兒歌，學習基礎剪輯技巧，克服科技焦慮並享受數位創作的成就感。
+第9週｜公民素養週｜由彰化社區大學安排
+第10週｜說故事高手：繪本與兒歌的對話｜結合情緒繪本與兒歌彈唱，學習如何運用聲音表情與提問技巧，成為能吸引孩子與長輩目光的魅力說故事達人。
+第11週｜資訊防詐術：數位時代的安心守護｜融入高齡與全齡資訊素養，將防詐騙與網路安全知識改編成洗腦兒歌，用輕鬆好記的旋律守護自己與家人的數位安全。
+第12週｜AI魔法師：畫出與唱出我的歌｜體驗簡易生成式AI工具，輸入情緒關鍵字生成兒歌插畫與伴奏音樂，讓零美術與零樂理基礎的學員也能變身創作者。
+第13週｜創意樂器坊：環保素材玩出好聲音｜利用家中瓶罐、豆子製作特色打擊樂器，結合節奏遊戲與合奏練習，培養團隊傾聽、合作與尊重彼此的溝通態度。
+第14週｜跨代共融日：同理心與溝通練習｜透過角色扮演與兒歌互動遊戲，探討不同年齡層的溝通需求，學習正向傾聽與表達，將課堂所學應用於家庭關係中。
+第15週｜影音導演夢：製作專屬兒歌MV｜整合前幾週的錄音與AI圖像，使用手機簡易剪輯軟體製作圖文並茂的兒歌短影音，並學習安全分享至社群與親友群組。
+第16週｜舞台魅力學：自信展現與團隊彩排｜針對期末成果展進行分組曲目編排，講師個別指導走位、表情與互動技巧，建立學員上台表演的自信心與舞台風範。
+第17週｜總彩排與回饋：看見彼此的閃耀｜進行全流程模擬演出，學員互相觀摩並給予正向鼓勵（SEL肯定練習），微調表演細節，凝聚團隊向心力迎接最終舞台。
+第18週｜成果展：跨世代兒歌暖心嘉年華｜舉辦「數位暖心兒歌嘉年華」，結合現場唱跳表演與數位MV播放，邀請親友與社區民眾共襄盛舉，展現豐碩學習成果。</textarea>
+
+    <script>
+        // 18週完整課程資料陣列（完全保留原始文字）
+        const syllabusData = [
+            {
+                week: "第1週",
+                topic: "相見歡：兒歌裡的時光機",
+                content: "透過經典兒歌破冰，分享童年記憶與情緒連結，建立跨世代共學默契，並介紹18週課程亮點與手機基礎設定。",
+                categories: ["sel", "digital"],
+                tags: [{ label: "情緒覺察 SEL", color: "orange" }, { label: "數位起步", color: "teal" }]
+            },
+            {
+                week: "第2週",
+                topic: "情緒調色盤：唱出喜怒哀樂",
+                content: "導入社會情緒學習（SEL），運用不同節奏與音調的兒歌辨識內在情緒，練習透過歌唱釋放壓力與表達自我感受。",
+                categories: ["sel"],
+                tags: [{ label: "情緒覺察 SEL", color: "orange" }]
+            },
+            {
+                week: "第3週",
+                topic: "數位小偵探：兒歌影音大搜查",
+                content: "培養基礎資訊素養，學習使用手機安全搜尋各國與本土優質兒歌資源，並辨別網路影音版權與適合全齡觀賞的內容。",
+                categories: ["digital"],
+                tags: [{ label: "資訊素養", color: "teal" }]
+            },
+            {
+                week: "第4週",
+                topic: "身體會說話：全齡律動與感官",
+                content: "結合簡單肢體律動與手指謠，活絡20至80歲學員的筋骨與大腦協調，提升專注力並體驗團體互動的快樂能量。",
+                categories: ["local"],
+                tags: [{ label: "全齡律動", color: "amber" }]
+            },
+            {
+                week: "第5週",
+                topic: "彰化在地情：台語念謠新趣味",
+                content: "探索彰化在地文化與傳統台語念謠，透過趣味唸唱認識家鄉故事，在語言交流中拉近青銀世代的距離與認同感。",
+                categories: ["local"],
+                tags: [{ label: "彰化在地", color: "amber" }]
+            },
+            {
+                week: "第6週",
+                topic: "情緒急救箱：安撫心靈的搖籃曲",
+                content: "學習運用溫柔旋律與呼吸調節，將搖籃曲轉化為日常情緒穩定工具，練習自我關懷並給予身旁親友溫暖陪伴。",
+                categories: ["sel"],
+                tags: [{ label: "情緒覺察 SEL", color: "orange" }]
+            },
+            {
+                week: "第7週",
+                topic: "歌詞變變變：我的生活心情故事",
+                content: "結合生活經驗與情緒覺察，分組進行經典兒歌歌詞改編，將日常酸甜苦辣化為幽默風趣、朗朗上口的專屬創作。",
+                categories: ["sel"],
+                tags: [{ label: "情緒覺察 SEL", color: "orange" }]
+            },
+            {
+                week: "第8週",
+                topic: "數位留聲機：手機錄音與音效魔法",
+                content: "實作手機錄音App與免費音效庫，錄製專屬改編兒歌，學習基礎剪輯技巧，克服科技焦慮並享受數位創作的成就感。",
+                categories: ["digital"],
+                tags: [{ label: "數位創作", color: "teal" }]
+            },
+            {
+                week: "第9週",
+                topic: "公民素養週",
+                content: "由彰化社區大學安排",
+                categories: ["showcase"],
+                specialType: "civic",
+                tags: [{ label: "全校共同週", color: "indigo" }]
+            },
+            {
+                week: "第10週",
+                topic: "說故事高手：繪本與兒歌的對話",
+                content: "結合情緒繪本與兒歌彈唱，學習如何運用聲音表情與提問技巧，成為能吸引孩子與長輩目光的魅力說故事達人。",
+                categories: ["sel", "local"],
+                tags: [{ label: "情緒繪本", color: "orange" }]
+            },
+            {
+                week: "第11週",
+                topic: "資訊防詐術：數位時代的安心守護",
+                content: "融入高齡與全齡資訊素養，將防詐騙與網路安全知識改編成洗腦兒歌，用輕鬆好記的旋律守護自己與家人的數位安全。",
+                categories: ["digital"],
+                tags: [{ label: "資訊素養・防詐", color: "teal" }]
+            },
+            {
+                week: "第12週",
+                topic: "AI魔法師：畫出與唱出我的歌",
+                content: "體驗簡易生成式AI工具，輸入情緒關鍵字生成兒歌插畫與伴奏音樂，讓零美術與零樂理基礎的學員也能變身創作者。",
+                categories: ["digital", "sel"],
+                tags: [{ label: "生成式AI", color: "teal" }, { label: "情緒創作", color: "orange" }]
+            },
+            {
+                week: "第13週",
+                topic: "創意樂器坊：環保素材玩出好聲音",
+                content: "利用家中瓶罐、豆子製作特色打擊樂器，結合節奏遊戲與合奏練習，培養團隊傾聽、合作與尊重彼此的溝通態度。",
+                categories: ["local"],
+                tags: [{ label: "環保節奏", color: "amber" }]
+            },
+            {
+                week: "第14週",
+                topic: "跨代共融日：同理心與溝通練習",
+                content: "透過角色扮演與兒歌互動遊戲，探討不同年齡層的溝通需求，學習正向傾聽與表達，將課堂所學應用於家庭關係中。",
+                categories: ["sel"],
+                tags: [{ label: "情緒覺察 SEL", color: "orange" }]
+            },
+            {
+                week: "第15週",
+                topic: "影音導演夢：製作專屬兒歌MV",
+                content: "整合前幾週的錄音與AI圖像，使用手機簡易剪輯軟體製作圖文並茂的兒歌短影音，並學習安全分享至社群與親友群組。",
+                categories: ["digital"],
+                tags: [{ label: "數位與AI素養", color: "teal" }]
+            },
+            {
+                week: "第16週",
+                topic: "舞台魅力學：自信展現與團隊彩排",
+                content: "針對期末成果展進行分組曲目編排，講師個別指導走位、表情與互動技巧，建立學員上台表演的自信心與舞台風範。",
+                categories: ["showcase", "local"],
+                tags: [{ label: "舞台自信", color: "rose" }]
+            },
+            {
+                week: "第17週",
+                topic: "總彩排與回饋：看見彼此的閃耀",
+                content: "進行全流程模擬演出，學員互相觀摩並給予正向鼓勵（SEL肯定練習），微調表演細節，凝聚團隊向心力迎接最終舞台。",
+                categories: ["showcase", "sel"],
+                tags: [{ label: "SEL肯定練習", color: "orange" }, { label: "總彩排", color: "rose" }]
+            },
+            {
+                week: "第18週",
+                topic: "成果展：跨世代兒歌暖心嘉年華",
+                content: "舉辦「數位暖心兒歌嘉年華」，結合現場唱跳表演與數位MV播放，邀請親友與社區民眾共襄盛舉，展現豐碩學習成果。",
+                categories: ["showcase"],
+                specialType: "finale",
+                tags: [{ label: "期末盛大成果展", color: "rose" }]
+            }
+        ];
+
+        // 標籤顏色樣式對照表
+        const tagStyles = {
+            orange: "bg-warmOrange-100 text-warmOrange-800 border-warmOrange-200",
+            teal: "bg-healingTeal-100 text-healingTeal-800 border-healingTeal-200",
+            amber: "bg-amber-100 text-amber-800 border-amber-200",
+            rose: "bg-rose-100 text-rose-800 border-rose-200",
+            indigo: "bg-indigo-100 text-indigo-800 border-indigo-200"
+        };
+
+        // 渲染課程大綱列表
+        function renderSyllabus(filter = 'all') {
+            const listContainer = document.getElementById('syllabusList');
+            const statusEl = document.getElementById('filterStatus');
+            listContainer.innerHTML = '';
+
+            // 篩選資料：當選擇特定主題分類時，同時保留第9週(公民素養週)與第18週(成果展)並清楚標示，確保學習脈絡完整
+            const filteredData = syllabusData.filter(item => {
+                if (filter === 'all') return true;
+                if (item.specialType === 'civic' || item.specialType === 'finale') return true;
+                return item.categories.includes(filter);
+            });
+
+            // 更新狀態文字
+            const statusLabels = {
+                all: "目前顯示：全部 18 週完整課程（含第9週公民素養週與第18週成果展）",
+                sel: "目前篩選：「情緒覺察 SEL」相關週次（同步顯示第9週公民素養週與第18週成果展）",
+                digital: "目前篩選：「數位與AI素養」相關週次（同步顯示第9週公民素養週與第18週成果展）",
+                local: "目前篩選：「在地與律動」相關週次（同步顯示第9週公民素養週與第18週成果展）",
+                showcase: "目前篩選：「成果展演與公民週」相關週次"
+            };
+            statusEl.textContent = statusLabels[filter] || statusLabels.all;
+
+            filteredData.forEach(item => {
+                const row = document.createElement('div');
+                
+                // 特殊週次樣式突顯（第9週公民素養週、第18週成果展）
+                let rowBgClass = "hover:bg-orange-50/40 transition-colors";
+                let weekBadgeClass = "bg-slate-100 text-slate-800";
+                let specialBanner = "";
+
+                if (item.specialType === 'civic') {
+                    rowBgClass = "bg-indigo-50/70 hover:bg-indigo-50 border-l-4 border-indigo-500";
+                    weekBadgeClass = "bg-indigo-600 text-white shadow-sm";
+                    specialBanner = `<span class="inline-flex items-center gap-1 text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-full ml-2"><i class="fa-solid fa-landmark"></i> 社大重要週次</span>`;
+                } else if (item.specialType === 'finale') {
+                    rowBgClass = "bg-gradient-to-r from-warmOrange-50 via-amber-50 to-rose-50 border-l-4 border-warmOrange-500";
+                    weekBadgeClass = "bg-gradient-to-r from-warmOrange-500 to-rose-500 text-white shadow-md";
+                    specialBanner = `<span class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full ml-2"><i class="fa-solid fa-trophy"></i> 壓軸重頭戲</span>`;
+                }
+
+                // 生成標籤 HTML
+                const tagsHtml = item.tags.map(tag => 
+                    `<span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border ${tagStyles[tag.color]}">${tag.label}</span>`
+                ).join('');
+
+                row.className = `grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-5 sm:px-6 py-5 items-start md:items-center ${rowBgClass}`;
+                row.innerHTML = `
+                    <!-- 週次欄 -->
+                    <div class="md:col-span-2 flex items-center justify-between md:justify-start">
+                        <span class="inline-block px-3.5 py-1.5 rounded-xl font-black text-sm tracking-wide ${weekBadgeClass}">
+                            ${item.week}
+                        </span>
+                        <div class="flex flex-wrap gap-1 md:hidden">
+                            ${tagsHtml}
+                        </div>
+                    </div>
+
+                    <!-- 主題欄 -->
+                    <div class="md:col-span-4">
+                        <h4 class="font-bold text-slate-900 text-lg leading-snug">
+                            ${item.topic}
+                            ${specialBanner}
+                        </h4>
+                        <div class="hidden md:flex flex-wrap gap-1.5 mt-2">
+                            ${tagsHtml}
+                        </div>
+                    </div>
+
+                    <!-- 內容欄 -->
+                    <div class="md:col-span-6 text-slate-700 leading-relaxed text-base">
+                        ${item.content}
+                    </div>
+                `;
+                listContainer.appendChild(row);
+            });
+        }
+
+        // 切換篩選按鈕外觀與執行篩選
+        function filterSyllabus(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                const isTarget = btn.getAttribute('data-filter') === category;
+                if (isTarget) {
+                    btn.className = "filter-btn active px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer bg-slate-800 text-white shadow-md transform scale-105";
+                } else {
+                    const filterType = btn.getAttribute('data-filter');
+                    const baseStyles = {
+                        all: "bg-slate-100 text-slate-700 hover:bg-slate-200",
+                        sel: "bg-warmOrange-50 text-warmOrange-700 border border-warmOrange-200 hover:bg-warmOrange-100",
+                        digital: "bg-healingTeal-50 text-healingTeal-700 border border-healingTeal-200 hover:bg-healingTeal-100",
+                        local: "bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100",
+                        showcase: "bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100"
+                    };
+                    btn.className = `filter-btn px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer ${baseStyles[filterType]}`;
+                }
+            });
+
+            renderSyllabus(category);
+        }
+
+        // 樂齡友善字體大小切換功能
+        let isLargeFont = false;
+        function toggleFontSize() {
+            isLargeFont = !isLargeFont;
+            const htmlEl = document.documentElement;
+            const btnText = document.getElementById('fontToggleText');
+            const btn = document.getElementById('fontToggleBtn');
+
+            if (isLargeFont) {
+                htmlEl.classList.add('large-font');
+                btnText.textContent = '恢復標準字體';
+                btn.classList.remove('bg-healingTeal-50', 'text-healingTeal-700');
+                btn.classList.add('bg-healingTeal-600', 'text-white');
+                showToast('已切換為「放大字體（樂齡友善）」', '全站文字已放大，閱讀更輕鬆不費力！');
+            } else {
+                htmlEl.classList.remove('large-font');
+                btnText.textContent = '放大字體（樂齡友善）';
+                btn.classList.add('bg-healingTeal-50', 'text-healingTeal-700');
+                btn.classList.remove('bg-healingTeal-600', 'text-white');
+                showToast('已切換為「標準字體」', '畫面已恢復預設字體大小。');
+            }
+        }
+
+        // 一鍵複製完整文字稿（使用 document.execCommand 確保相容性）
+        function copyFullTranscript() {
+            const textarea = document.getElementById('rawTranscript');
+            textarea.classList.remove('sr-only');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('已成功複製完整課程文字稿！', '包含課程理念、目標、18週大綱等完整內容，可直接貼上使用。');
+                } else {
+                    showToast('複製未成功', '請嘗試手動選取網頁文字或使用列印功能。');
+                }
+            } catch (err) {
+                showToast('複製發生錯誤', '請使用瀏覽器列印或手動複製文字。');
+            }
+            
+            textarea.classList.add('sr-only');
+            window.getSelection().removeAllRanges();
+        }
+
+        // 顯示自訂提示通知（不使用 alert）
+        let toastTimeout;
+        function showToast(title, desc) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastDesc').textContent = desc;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+        }
+
+        // 頁面載入後初始化渲染 18 週課程表
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSyllabus('all');
+        });
+    </script>
+</body>
+</html>
